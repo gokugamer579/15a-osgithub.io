@@ -1,0 +1,263 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background: #f0f0f0;
+    color: #333;
+}
+
+/* HEADER */
+.header {
+    background-color: #222;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.header nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+.header nav ul li {
+    margin: 0 20px;
+}
+
+.header nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 10px;
+    display: block;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.header nav ul li a:hover,
+.header nav ul li a:focus {
+    background-color: #555;
+    border-radius: 4px;
+}
+
+/* MAIN CONTENT */
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px 50px;
+}
+
+/* SECCIÓN GALERÍA CLÁSICA */
+.seccion-galeria h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #222;
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.galeria-item {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.galeria-item:hover {
+    transform: scale(1.05);
+}
+
+.galeria-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.galeria-item figcaption {
+    padding: 10px;
+    font-weight: 600;
+    color: #555;
+    text-align: center;
+}
+
+/* SECCIÓN EFECTOS VISUALES */
+.seccion-efectos h2 {
+    margin: 40px 0 20px;
+    text-align: center;
+    font-size: 2rem;
+    color: #222;
+}
+
+.galeria-efectos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.efecto-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    cursor: pointer;
+    width: 280px;
+    height: 210px;
+}
+
+.efecto-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* Zoom */
+.efecto-item.zoom:hover img {
+    transform: scale(1.2);
+}
+
+/* Sombra */
+.efecto-item.sombra:hover img {
+    filter: drop-shadow(5px 5px 5px rgba(0,0,0,0.6));
+}
+
+/* Filtro */
+.efecto-item.filtro img {
+    filter: grayscale(70%);
+    transition: filter 0.5s ease;
+}
+.efecto-item.filtro:hover img {
+    filter: grayscale(0%);
+}
+
+/* Overlay de texto */
+.efecto-item.overlay-texto .overlay {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    padding: 10px;
+    font-size: 1.1rem;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.efecto-item.overlay-texto:hover .overlay {
+    opacity: 1;
+}
+
+/* SECCIÓN CARRUSEL */
+.seccion-carrusel h2 {
+    margin: 40px 0 20px;
+    text-align: center;
+    font-size: 2rem;
+    color: #222;
+}
+
+.carrusel-contenedor {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 15px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.carrusel-item {
+    flex: 0 0 auto;
+    width: 280px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    overflow: hidden;
+    cursor: grab;
+    transition: transform 0.3s ease;
+}
+
+.carrusel-item img {
+    width: 100%;
+    display: block;
+    height: 180px;
+    object-fit: cover;
+}
+
+.carrusel-item:hover {
+    transform: scale(1.05);
+}
+
+/* SECCIÓN PRESENTACIÓN CREATIVA */
+.seccion-creativa {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 60px 20px;
+    border-radius: 15px;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.contenedor-creativo {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.texto-creativo h1 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.texto-creativo p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    line-height: 1.4;
+}
+
+.boton-falso {
+    background-color: #ff6f61;
+    color: white;
+    text-decoration: none;
+    padding: 12px 30px;
+    font-weight: 700;
+    border-radius: 30px;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+}
+
+.boton-falso:hover,
+.boton-falso:focus {
+    background-color: #e65550;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .galeria-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .efecto-item,
+    .carrusel-item {
+        width: 90vw;
+        max-width: 300px;
+        height: auto;
+    }
+}
